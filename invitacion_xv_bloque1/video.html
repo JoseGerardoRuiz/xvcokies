@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Introducción</title>
+  <link rel="stylesheet" href="./css/video.css">
+  <!-- Prefetch de la siguiente página para transición más suave -->
+  <link rel="prefetch" href="./invitacion.html">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+
+</head>
+<body>
+  <main class="stage">
+    <video id="intro" preload="auto" playsinline muted>
+      <source src="./assets/intro.mp4" type="video/mp4">
+      Tu navegador no soporta video HTML5.
+    </video>
+
+    <!-- Overlay controles -->
+    <button id="playBtn" class="big" aria-label="Reproducir">▶</button>
+    <button id="skipBtn" class="skip" aria-label="Saltar">Saltar »</button>
+    <button id="muteBtn" class="mute" aria-label="Silencio">🔇</button>
+
+    <!-- Fundido al salir -->
+    <div id="fade" class="fade"></div>
+
+    <!-- 🔥 Fallback mágico (si no hay video) -->
+    <div id="fx" class="fx hidden" aria-hidden="true">
+      <div class="orb"></div>
+      <p class="fx-msg">Encendiendo la magia…</p>
+    </div>
+  </main>
+
+  <script type="module" src="./js/video.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+:root{--ink:#eaeaea;--muted:#b9b9b9;--bg:#0b0b0b;--card:#121212;--line:#1f1f1f;--gold:#b08d57;--accent:#2dd4bf}
+*{box-sizing:border-box} html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,Inter,Segoe UI,Arial}
+.wrap{max-width:1100px;margin:26px auto 60px;padding:0 16px}
+.head{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(20px,4vw,28px);font-weight:900}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.input{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f0f0f;color:#fff;min-width:220px}
+.chk{display:flex;gap:8px;align-items:center;color:#ddd;font-size:.95rem}
+.btn{padding:10px 14px;border-radius:10px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(176,141,87,.18),rgba(176,141,87,.06));color:#fff;cursor:pointer}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}
+.sumcard{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px}
+.sumcard .label{font-size:.92rem;color:var(--muted)} .sumcard .value{font-size:1.8rem;font-weight:900}
+.tablebox{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px}
+.status{padding:14px;color:var(--muted)} .hidden{display:none}
+.table{width:100%;border-collapse:collapse}
+.table thead th{text-align:left;font-weight:800;color:#ddd;border-bottom:1px solid var(--line);padding:10px 8px}
+.table tbody td{border-bottom:1px dashed #1b1b1b;padding:8px}
+.table tbody tr:hover{background:#151515}
+.table td:nth-child(2),.table td:nth-child(3),.table td:nth-child(4),.table td:nth-child(5){text-align:center}
+.table td:nth-child(3){color:var(--accent);font-weight:700}
+.table td:nth-child(4){color:#f0b0b0;font-weight:700}
+.table td:nth-child(5){color:var(--accent);font-weight:700}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Invitación · Acceso</title>
+  <link rel="stylesheet" href="./css/gate.css">
+</head>
+<body>
+  <!-- ====== Overlay de INTRO (se muestra ANTES de LUMOS) ====== -->
+  <div id="introOverlay" class="intro-screen" aria-hidden="true">
+    <video id="introStart" playsinline muted autoplay preload="metadata" poster="./assets/poster.jpg">
+      <source src="./assets/intro_start.mp4" type="video/mp4">
+    </video>
+    <button id="introPlay" class="intro-play" aria-label="Reproducir">▶</button>
+    <button id="introSkip" class="intro-skip" aria-label="Saltar">Saltar »</button>
+    <div id="introBlack" class="intro-black"></div>
+    <div id="introFade" class="intro-fade"></div>
+  </div>
+
+  <!-- ====== PANTALLA LUMOS ====== -->
+  <main class="gate">
+    <div class="gate-bg"></div>
+    <button id="spellBtn" class="spell-word" aria-label="LUMOS">LUMOS</button>
+
+    <section id="accessBox" class="access hidden" aria-live="polite">
+      <h2>Validación de acceso</h2>
+      <label class="lbl" for="codeInput">Ingresa tu código (por ejemplo <b>XV-NARG-A001</b>)</label>
+      <div class="row">
+        <input id="codeInput" type="text" inputmode="latin" placeholder="XV-NARG-A001" />
+        <button id="goBtn" class="btn">Validar</button>
+      </div>
+      <div id="msg" class="msg"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/firebase.js"></script>
+  <script type="module" src="./js/gate.js"></script>
+</body>
+</html>
+

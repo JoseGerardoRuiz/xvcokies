@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel · Invitados</title>
+  <link rel="stylesheet" href="./css/admin.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <h1>Panel de invitados</h1>
+      <div class="actions">
+        <input id="search" class="input" type="search" placeholder="Buscar familia…"/>
+        <label class="chk"><input id="onlyConfirmed" type="checkbox"> Solo confirmados</label>
+        <button id="exportBtn" class="btn">Exportar CSV</button>
+        <button id="refreshBtn" class="btn">Actualizar</button>
+      </div>
+    </header>
+
+    <section class="summary">
+      <div class="sumcard"><div class="label">Boletos confirmados (RSVP)</div><div id="sumConfirmed" class="value">0</div></div>
+      <div class="sumcard ghost"><div class="label">Boletos asignados (total)</div><div id="sumAssigned" class="value">0</div></div>
+      <div class="sumcard ghost"><div class="label">Boletos leídos en puerta</div><div id="sumUsed" class="value">0</div></div>
+    </section>
+
+    <section class="tablebox">
+      <div id="status" class="status">Cargando…</div>
+      <table id="tbl" class="table hidden">
+        <thead>
+          <tr>
+            <th style="min-width:220px">Familia</th>
+            <th>Asignados</th>
+            <th>Confirmados</th>
+            <th>Leídos en puerta</th>
+            <th>Disponibles</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="./js/firebase.js"></script>
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>

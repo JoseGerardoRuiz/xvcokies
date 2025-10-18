@@ -1,0 +1,20 @@
+/* Parchment + layout */
+:root { --bg:#f3e7cc; --ink:#2b2b2b; --gold:#b08d57; }
+body { background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system; }
+.hidden { display:none; }
+#magicInvite { margin:24px 0; display:flex; flex-direction:column; gap:12px; align-items:center; }
+
+/* Envelope */
+.envelope { position:relative; width:320px; height:220px; background:#fff; border:2px solid var(--gold); box-shadow:0 8px 30px rgba(0,0,0,.15); border-radius:8px; overflow:hidden; }
+.envelope .flap { position:absolute; inset:0; background:linear-gradient(#f8f4e8,#ede2c7); transform-origin:top; transition:transform .8s ease; border-bottom:2px solid var(--gold); }
+.envelope.open .flap { transform:rotateX(180deg); }
+
+.envelope .letter { position:absolute; left:12px; right:12px; bottom:-100%; top:auto; background:#fff; border:1px solid #e5dec9; border-radius:6px; padding:16px; box-shadow:0 8px 20px rgba(0,0,0,.12); transition:bottom .8s ease .2s; }
+.envelope.open .letter { bottom:12px; }
+
+.crest { width:72px; height:72px; border-radius:50%; border:2px solid var(--gold); margin:8px auto 12px; display:grid; place-items:center; font-weight:700; }
+
+.controls { display:flex; gap:10px; align-items:center; }
+button.magic-btn { border:1px solid var(--gold); padding:8px 12px; background:#fff; border-radius:8px; cursor:pointer; }
+button.magic-btn[disabled] { opacity:.5; cursor:not-allowed; }
+.small { font-size:.9rem; opacity:.8; }

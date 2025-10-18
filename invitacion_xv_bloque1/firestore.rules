@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Si ya usas claims de staff, mantén esta helper:
+    function isStaff() {
+      return request.auth != null && request.auth.token.staff == true;
+    }
+
+    // Total de boletos, tolerante a diferentes nombres de campo
+    function ticketsTotal(data) {
+      return (('ticketsTotal' in data) ? data.ticketsTotal :
+              (('Boletos' in data)      ? data.Boletos :
+              (('boletos' in data)      ? data.boletos : 0)));
+    }
+
+    match /invitados/{code} {
+      // Lectura pública (ajústalo si quieres)
+      allow read: if true;
+
+      // Staff (tu regla existente puede ser más amplia; mantenla)
+      allow create, update, delete: if isStaff();
+
+      // ✅ RSVP público: solo permite editar rsvpCount y rsvpAt
+      allow update: if
+        request.resource.data.diff(resource.data).changedKeys().hasOnly(['rsvpCount','rsvpAt']) &&
+        // rsvpCount entero y dentro del disponible
+        (request.resource.data.rsvpCount is int) &&
+        request.resource.data.rsvpCount >= 0 &&
+        request.resource.data.rsvpCount <=
+          (ticketsTotal(resource.data) - (('ticketsUsed' in resource.data) ? resource.data.ticketsUsed : 0)) &&
+        // rsvpAt opcional; si viene, debe ser timestamp (serverTimestamp())
+        (('rsvpAt' in request.resource.data) ? (request.resource.data.rsvpAt is timestamp) : true);
+    }
+  }
+}

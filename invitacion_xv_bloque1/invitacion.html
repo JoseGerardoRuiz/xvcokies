@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Invitación · XV Abril Nicole</title>
+  <link rel="stylesheet" href="./css/invite.css">
+  <!-- Fuente opcional para darle elegancia al logo -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- SIN fondo global (lo quitamos a petición) -->
+
+  <!-- NAVBAR: todas las secciones visibles en desktop -->
+  <header class="navbar glass" role="navigation">
+    <div class="nav-row">
+      <!-- “Logo” / volver al inicio (hero) -->
+      <a id="goHome" class="brand" href="#" aria-label="Inicio">
+        <span class="brand-logo">XV</span>
+        <span class="brand-name">Abril Nicole Ruiz García</span>
+      </a>
+
+      <!-- TODAS las secciones -->
+      <nav class="nav-main">
+        <button class="nav-link" data-tab="rsvp">Confirmar</button>
+        <button class="nav-link" data-tab="letter">Carta</button>
+        <button class="nav-link" data-tab="tickets">Boletos</button>
+        <button class="nav-link" data-tab="photos">Fotos</button>
+        <button class="nav-link" data-tab="church">Misa</button>
+        <button class="nav-link" data-tab="hall">Salón</button>
+        <button class="nav-link" data-tab="countdown">Contador</button>
+        <button class="nav-link" data-tab="memories">Recuerdos</button>
+      </nav>
+
+      <!-- Hamburger SOLO en móviles (se oculta por CSS en desktop) -->
+      <button id="navMore" class="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO (pantalla inicial) -->
+  <section class="hero">
+    <div class="hero-col hero-text">
+      <p class="hero-eyebrow">¡Con mucha emoción!</p>
+      <h1 class="hero-title">
+        <span id="guestHeadline">Familia Invitada</span>, te espera una noche mágica ✨
+      </h1>
+      <p class="hero-sub">12 de diciembre de 2025 — Misa y celebración (horarios y ubicación por confirmar).</p>
+      <div class="hero-actions">
+        <button class="btn solid" data-tab="rsvp">Confirmar asistencia</button>
+        <button class="btn ghost" data-tab="letter">Ver carta</button>
+      </div>
+    </div>
+    <div class="hero-col hero-media">
+      <img src="./assets/fotos/bg1.jpg" alt="Abril Nicole" class="hero-img">
+    </div>
+  </section>
+
+  <!-- CONTENIDO (paneles) -->
+  <main id="panels" class="panels">
+    <!-- RSVP -->
+    <section id="tab-rsvp" class="panel box hidden">
+      <h3>Confirmar asistencia</h3>
+      <p class="muted">Confirma cuántos boletos usarás antes de la fecha límite.</p>
+
+      <div class="rsvp-stats">
+        <div class="stat"><span class="stat-label">Asignados</span><span id="rsvpAssigned" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Disponibles</span><span id="rsvpAvailable" class="stat-value accent">0</span></div>
+        <div class="stat"><span class="stat-label">Confirmados</span><span id="rsvpConfirmed" class="stat-value">0</span></div>
+      </div>
+
+      <div class="rsvp-form">
+        <label for="rsvpCount">Los que usarás</label>
+        <div class="stepper">
+          <button id="rsvpMinus" type="button">−</button>
+          <input id="rsvpCount" type="number" min="0" value="0"/>
+          <button id="rsvpPlus" type="button">+</button>
+        </div>
+        <button id="rsvpBtn" class="btn solid">Confirmar</button>
+        <div id="rsvpMsg" class="msg" role="status"></div>
+      </div>
+
+      <p id="rsvpInfo" class="muted small"></p>
+      <p id="rsvpDeadline" class="deadline"></p>
+    </section>
+
+    <!-- Carta -->
+    <section id="tab-letter" class="panel box hidden">
+      <h3>Carta de invitación</h3>
+      <p id="letterName" class="muted">Querida familia,</p>
+      <p>Nos alegrará mucho contar con su presencia en esta noche especial…</p>
+    </section>
+
+    <!-- Boletos -->
+    <section id="tab-tickets" class="panel box hidden">
+      <h3>Boletos</h3>
+      <ul class="list">
+        <li>Asignados: <b id="tTotal">0</b></li>
+        <li>Leídos en puerta: <b id="tUsed">0</b></li>
+        <li>Disponibles: <b id="tLeft">0</b></li>
+      </ul>
+      <div class="qrbox">
+        <div class="qr" aria-label="Código QR">
+          <div id="qrText">Tu código: <span id="qrCodeText">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fotos -->
+    <section id="tab-photos" class="panel box hidden">
+      <h3>Fotos</h3>
+      <p class="muted">Próximamente…</p>
+    </section>
+
+    <!-- Misa -->
+    <section id="tab-church" class="panel box hidden">
+      <h3>Misa</h3>
+      <p class="muted">Detalles por confirmar.</p>
+    </section>
+
+    <!-- Salón -->
+    <section id="tab-hall" class="panel box hidden">
+      <h3>Salón</h3>
+      <p class="muted">Detalles por confirmar.</p>
+    </section>
+
+    <!-- Contador -->
+    <section id="tab-countdown" class="panel box hidden">
+      <h3>Falta para la fiesta</h3>
+      <div class="countdown">
+        <div><span id="cd-d">0</span><small>días</small></div>
+        <div><span id="cd-h">0</span><small>horas</small></div>
+        <div><span id="cd-m">0</span><small>min</small></div>
+        <div><span id="cd-s">0</span><small>seg</small></div>
+      </div>
+    </section>
+
+    <!-- Recuerdos -->
+    <section id="tab-memories" class="panel box hidden">
+      <h3>Recuerdos</h3>
+      <p class="muted">Próximamente…</p>
+    </section>
+  </main>
+
+  <!-- JS -->
+  <script type="module" src="./js/firebase.js"></script>
+  <script type="module" src="./js/invite.js"></script>
+</body>
+</html>

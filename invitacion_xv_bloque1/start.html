@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bienvenida</title>
+  <!-- Puedes reutilizar tu css/video.css -->
+  <link rel="stylesheet" href="./css/video.css">
+  <style>
+    /* Botón saltar fijo */
+    #skipStart{ position:fixed; right:16px; top:16px; z-index:10;
+      padding:8px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.25);
+      background:rgba(0,0,0,.35); color:#fff; cursor:pointer; backdrop-filter: blur(2px); }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <video id="introStart" preload="auto" playsinline muted>
+      <source src="./assets/intro_start.mp4" type="video/mp4">
+      Tu navegador no soporta video HTML5.
+    </video>
+
+    <button id="skipStart">Saltar »</button>
+    <div id="fade" class="fade"></div>
+
+    <!-- Fallback orbe mágico (si no hay video) -->
+    <div id="fx" class="fx hidden" aria-hidden="true">
+      <div class="orb"></div>
+      <p class="fx-msg">Preparando la magia…</p>
+    </div>
+  </main>
+
+  <script type="module">
+    const video = document.getElementById('introStart');
+    const skip  = document.getElementById('skipStart');
+    const fade  = document.getElementById('fade');
+    const fx    = document.getElementById('fx');
+
+    function goNext(){
+      fade?.classList.add('on');
+      setTimeout(()=> location.assign('./index.html'), 650);
+    }
+    function showFallback(ms=2200){
+      fx?.classList.remove('hidden'); setTimeout(goNext, ms);
+    }
+    async function tryPlay(){
+      try{ await video.play(); }catch{ /* si falla autoplay, espera clic o salta */ }
+    }
+
+    video.addEventListener('loadeddata', ()=> video.classList.add('ready'));
+    video.addEventListener('error', ()=> showFallback());
+    video.addEventListener('ended', goNext);
+    skip.addEventListener('click', goNext);
+
+    tryPlay();
+    // Si no existe el archivo o tarda en fallar, forzamos fallback:
+    setTimeout(()=>{ if (video.readyState < 2) showFallback(); }, 350);
+  </script>
+</body>
+</html>

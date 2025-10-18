@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puerta Staff</title>
+</head>
+<body>
+  <input id="scanCodeInput" type="text" placeholder="Código del invitado">
+  <input id="ticketsToUse" type="number" min="1" value="1">
+  <button id="checkInBtn">Marcar boleto(s)</button>
+
+  <div id="staffMsg"></div>
+
+  <!-- Login temporal para STAFF (solo pruebas) -->
+<div id="staffAuthBox" style="margin-bottom:16px; padding:12px; border:1px solid #ddd">
+  <div>
+    <input id="staffEmail" type="email" placeholder="Correo staff" />
+    <input id="staffPass" type="password" placeholder="Contraseña" />
+    <button id="staffLoginBtn">Iniciar sesión</button>
+    <button id="staffLogoutBtn">Cerrar sesión</button>
+  </div>
+  <div id="staffStatus" style="margin-top:8px; font-size:14px;"></div>
+</div>
+
+<script type="module">
+  import { auth } from './js/firebase.js';
+  import { signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js';
+
+  const emailEl = document.getElementById('staffEmail');
+  const passEl  = document.getElementById('staffPass');
+  const loginBtn = document.getElementById('staffLoginBtn');
+  const logoutBtn = document.getElementById('staffLogoutBtn');
+  const statusEl = document.getElementById('staffStatus');
+
+  loginBtn.addEventListener('click', async () => {
+    try {
+      await signInWithEmailAndPassword(auth, (emailEl.value||'').trim(), passEl.value||'');
+      // El token con claims se refresca abajo en onAuthStateChanged
+    } catch (e) {
+      console.error(e);
+      statusEl.textContent = 'Error al iniciar sesión: ' + (e.code || e.message);
+    }
+  });
+
+  logoutBtn.addEventListener('click', async () => {
+    await signOut(auth);
+  });
+
+  auth.onAuthStateChanged(async (u) => {
+    if (!u) {
+      statusEl.textContent = 'No autenticado';
+      return;
+    }
+    // 🔄 fuerza refresco del token para obtener los custom claims recién asignados
+    const tok = await u.getIdTokenResult(true);
+    statusEl.textContent = `Sesión: ${u.email} | role=${tok.claims.role || 'sin-claim'}`;
+    console.log('Claims actuales:', tok.claims);
+  });
+</script>
+
+
+  <script type="module" src="/js/firebase.js"></script>
+  <script type="module" src="/js/staff.js"></script>
+</body>
+</html>
